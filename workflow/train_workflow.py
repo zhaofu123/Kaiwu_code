@@ -110,6 +110,7 @@ class EpisodeRunner:
                 act_data = self.agent.predict(list_obs_data=[obs_data])[0]
                 act = self.agent.action_process(act_data)
 
+                
                 # Environment step / 环境交互
                 env_reward, env_obs = self.env.step(act)
                 if handle_disaster_recovery(env_obs, self.logger):
@@ -136,8 +137,8 @@ class EpisodeRunner:
 
                     if terminated:
                         # Abnormal termination (collision or energy depleted): small penalty
-                        # 异常终止（碰撞 or 电量耗尽）：给小惩罚
-                        final_reward[0] = -1.0
+                        # 异常终止（碰撞 or 电量耗尽）：惩罚
+                        final_reward[0] = -20.0
                         result_str = "FAIL"
                     else:
                         # Normal end: reached max steps
@@ -152,6 +153,7 @@ class EpisodeRunner:
                     )
 
                 # Build sample frame / 构造样本帧
+                
                 frame = SampleData(
                     obs=np.array(obs_data.feature, dtype=np.float32),
                     legal_action=np.array(obs_data.legal_action, dtype=np.float32),

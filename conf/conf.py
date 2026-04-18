@@ -14,16 +14,19 @@ Drone Delivery PPO configuration.
 class Config:
 
     # Feature dimensions / 特征维度
-    HERO_STATE_DIM = 4
-    STATION_DIM = 7 * 1
+    HERO_STATE_DIM = 9
+    STATION_DIM = 6 * 10
     LEGAL_ACT_DIM = 8
     INDICATOR_DIM = 3
-
+    CHARGER_DIM = 2 * 5
+    NPC_DIM = 4*7
+    MAP_DIM = 21 * 21
     FEATURES = [
         HERO_STATE_DIM,
+        NPC_DIM,
         STATION_DIM,
-        LEGAL_ACT_DIM,
-        INDICATOR_DIM,
+        CHARGER_DIM,
+        MAP_DIM,
     ]
     FEATURE_SPLIT_SHAPE = FEATURES
     FEATURE_LEN = sum(FEATURES)
